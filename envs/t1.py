@@ -1,4 +1,5 @@
 import os
+import sys
 
 from isaacgym import gymtorch, gymapi
 from isaacgym.torch_utils import (
@@ -17,6 +18,11 @@ import torch
 
 import numpy as np
 from .base_task import BaseTask
+
+# Add booster_gym directory to path for utils imports
+booster_gym_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if booster_gym_dir not in sys.path:
+    sys.path.insert(0, booster_gym_dir)
 
 from utils.utils import apply_randomization
 
@@ -553,6 +559,7 @@ class T1(BaseTask):
         self.reset_buf = torch.any(torch.norm(self.contact_forces[:, self.termination_contact_indices, :], dim=-1) > 1.0, dim=1)
         self.reset_buf |= self.root_states[:, 7:13].square().sum(dim=-1) > self.cfg["rewards"]["terminate_vel"]
         self.reset_buf |= self.base_pos[:, 2] - self.terrain.terrain_heights(self.base_pos) < self.cfg["rewards"]["terminate_height"]
+        self.extras["time_out"] = self.time_out_buf
         self.time_out_buf = self.episode_length_buf > np.ceil(self.cfg["rewards"]["episode_length_s"] / self.dt)
         self.reset_buf |= self.time_out_buf
         self.time_out_buf |= self.episode_length_buf == self.cmd_resample_time

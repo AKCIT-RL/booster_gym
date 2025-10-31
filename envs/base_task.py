@@ -1,6 +1,13 @@
 import sys
+import os
 from isaacgym import gymapi, gymutil
 import torch
+
+# Add booster_gym directory to path for utils imports
+booster_gym_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if booster_gym_dir not in sys.path:
+    sys.path.insert(0, booster_gym_dir)
+
 from utils.terrain import Terrain
 
 

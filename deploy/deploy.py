@@ -3,6 +3,8 @@ import time
 import yaml
 import logging
 import threading
+import sys
+import os
 
 from booster_robotics_sdk_python import (
     ChannelFactory,
@@ -14,6 +16,11 @@ from booster_robotics_sdk_python import (
     B1JointCnt,
     RobotMode,
 )
+
+# Add booster_gym directory to path for utils imports
+booster_gym_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if booster_gym_dir not in sys.path:
+    sys.path.insert(0, booster_gym_dir)
 
 from utils.command import create_prepare_cmd, create_first_frame_rl_cmd
 from utils.remote_control_service import RemoteControlService
