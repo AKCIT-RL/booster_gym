@@ -38,6 +38,12 @@ class BaseTask:
 
         # graphics device for rendering, -1 for no rendering
         self.headless = self.cfg["basic"]["headless"]
+        if isinstance(self.headless, str):
+            self.headless = self.headless.lower() == "true"
+        else:
+            self.headless = bool(self.headless)
+        print("---------------------------_HEADLESS_-------------------------")
+        print(self.headless, type(self.headless))
         self.graphics_device_id = self.sim_device_id
         if self.headless and not self.cfg["viewer"]["record_video"]:
             self.graphics_device_id = -1
